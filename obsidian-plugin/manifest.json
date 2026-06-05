@@ -1,0 +1,10 @@
+{
+  "id": "paper-connector",
+  "name": "Paper Connector",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "description": "Browser extension companion to save paper metadata and PDFs from academic websites into your vault with one click.",
+  "author": "",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

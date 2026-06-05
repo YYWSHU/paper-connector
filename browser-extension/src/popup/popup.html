@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="popup-container" class="state-loading">
+    <!-- Loading -->
+    <div class="state-view" id="view-loading">
+      <div class="spinner"></div>
+      <p>Detecting paper...</p>
+    </div>
+
+    <!-- Paper Detected -->
+    <div class="state-view" id="view-detected">
+      <div class="paper-info">
+        <h3 id="paper-title">Paper Title</h3>
+        <p class="meta" id="paper-authors">Authors</p>
+        <p class="meta" id="paper-source">Source · Year</p>
+        <p class="abstract" id="paper-abstract">Abstract text...</p>
+      </div>
+      <div class="actions">
+        <button id="save-btn" class="btn-primary">
+          <span id="save-spinner" class="spinner-small" style="display:none"></span>
+          <span id="save-text">Save to Vault</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- No Paper -->
+    <div class="state-view" id="view-no-paper">
+      <div class="icon">&#128218;</div>
+      <p>No paper detected on this page.</p>
+      <p class="hint">Navigate to an academic paper page (arXiv, IEEE, ACM, PubMed, etc.)</p>
+    </div>
+
+    <!-- Saved -->
+    <div class="state-view" id="view-saved">
+      <div class="icon success">&#10003;</div>
+      <p>Paper saved to vault!</p>
+      <p class="path" id="vault-path"></p>
+      <p class="pdf-link" id="pdf-link" style="display:none">PDF downloaded</p>
+      <button id="done-btn" class="btn-secondary">Done</button>
+    </div>
+
+    <!-- Existing -->
+    <div class="state-view" id="view-existing">
+      <div class="icon info">&#8505;</div>
+      <p>Paper already in vault</p>
+      <p class="path" id="vault-path-ex"></p>
+      <button id="done-btn-ex" class="btn-secondary">Done</button>
+    </div>
+
+    <!-- Connection Error -->
+    <div class="state-view" id="view-connection-error">
+      <div class="icon error">&#9888;</div>
+      <p>Cannot connect to Obsidian</p>
+      <p class="hint">Make sure Obsidian is running and the Paper Connector plugin is enabled.</p>
+      <div class="actions">
+        <button id="retry-btn" class="btn-secondary">Retry</button>
+        <button id="settings-btn" class="btn-link">Settings</button>
+      </div>
+    </div>
+
+    <!-- Server Error -->
+    <div class="state-view" id="view-server-error">
+      <div class="icon error">&#10007;</div>
+      <p>Save failed</p>
+      <p class="hint" id="error-message">Unknown error</p>
+      <div class="actions">
+        <button id="retry-btn-err" class="btn-secondary">Retry</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

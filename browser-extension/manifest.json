@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "Paper Connector",
+  "version": "1.0.0",
+  "description": "Save academic paper metadata and PDFs to your Obsidian vault with one click.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "http://127.0.0.1:*/*",
+    "http://localhost:*/*",
+    "https://export.arxiv.org/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Paper Connector"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://arxiv.org/abs/*",
+        "https://arxiv.org/pdf/*",
+        "https://scholar.google.com/*",
+        "https://ieeexplore.ieee.org/document/*",
+        "https://dl.acm.org/doi/*",
+        "https://pubmed.ncbi.nlm.nih.gov/*",
+        "https://www.semanticscholar.org/paper/*",
+        "https://dblp.org/rec/*",
+        "https://doi.org/*"
+      ],
+      "js": ["content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <h2>Paper Connector Settings</h2>
+
+    <div class="setting-group">
+      <label for="port">Obsidian Plugin Port</label>
+      <input type="number" id="port" placeholder="58730" min="1024" max="65535">
+      <p class="desc">Must match the port configured in the Obsidian Paper Connector plugin settings.</p>
+    </div>
+
+    <div class="setting-group">
+      <div id="connection-status" class="status"></div>
+      <button id="test-btn" class="btn-secondary">Test Connection</button>
+    </div>
+
+    <div class="setting-group">
+      <button id="save-btn" class="btn-primary">Save Settings</button>
+    </div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

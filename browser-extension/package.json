@@ -1,0 +1,13 @@
+{
+  "name": "paper-connector-extension",
+  "version": "1.0.0",
+  "description": "Browser extension for Paper Connector - save academic papers to Obsidian",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.260",
+    "typescript": "^5.4.0"
+  }
+}
