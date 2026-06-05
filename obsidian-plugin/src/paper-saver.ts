@@ -223,22 +223,31 @@ export class PaperSaver {
   }
 
   private fetchUrl(
-    url: string
+    url: string,
+    redirectCount = 0
   ): Promise<{ chunks: Buffer[]; statusCode: number }> {
     return new Promise((resolve, reject) => {
+      if (redirectCount > 10) {
+        reject(new Error(`Too many redirects for ${url}`));
+        return;
+      }
+
       const client = url.startsWith("https") ? https : http;
       const req = client.get(
         url,
         { timeout: 60000 },
         (res) => {
-          // Follow redirects
           if (
             res.statusCode &&
             res.statusCode >= 300 &&
             res.statusCode < 400 &&
             res.headers.location
           ) {
-            this.fetchUrl(res.headers.location).then(resolve).catch(reject);
+            // Resolve relative redirect URLs
+            const redirectUrl = new URL(res.headers.location, url).href;
+            this.fetchUrl(redirectUrl, redirectCount + 1)
+              .then(resolve)
+              .catch(reject);
             return;
           }
 
